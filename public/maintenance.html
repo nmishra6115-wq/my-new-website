@@ -3,28 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>We Are Upgrading the Website</title>
+  <title>AMLDecode — Upgrading Soon (Back December 25, 2026)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #030712;
       color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 24px;
     }
     .card {
+      max-width: 560px;
       width: 100%;
-      max-width: 640px;
-      background: #111827;
-      border: 1px solid #1f2937;
+      background: #0f172a;
+      border: 1px solid #1e293b;
       border-radius: 16px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      padding: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
     .badge {
       display: inline-block;
@@ -32,9 +31,9 @@
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
       padding: 6px 12px;
       border-radius: 999px;
       margin-bottom: 18px;
@@ -42,84 +41,94 @@
     h1 {
       font-size: 28px;
       line-height: 1.25;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      color: #ffffff;
     }
     p {
       color: #cbd5e1;
-      font-size: 16px;
-      line-height: 1.6;
-      margin-bottom: 24px;
+      line-height: 1.65;
+      font-size: 15px;
+      margin-bottom: 14px;
     }
-    .date-note {
-      font-size: 14px;
-      color: #94a3b8;
-      margin-bottom: 20px;
-    }
-    .grid {
+    .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 8px;
+      gap: 10px;
+      margin: 22px 0;
     }
-    .box {
-      background: #0b1120;
+    .unit {
+      background: #030712;
       border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 16px 8px;
+      border-radius: 10px;
+      padding: 14px 8px;
+      text-align: center;
     }
     .num {
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 700;
-      color: #ffffff;
+      color: #10b981;
       font-variant-numeric: tabular-nums;
     }
     .label {
-      margin-top: 4px;
-      font-size: 12px;
-      color: #94a3b8;
+      font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin-top: 4px;
     }
-    @media (max-width: 480px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-      h1 { font-size: 24px; }
+    .footer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #1e293b;
+      font-size: 13px;
+      color: #94a3b8;
     }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="badge">Scheduled Maintenance</div>
-    <h1>We are upgrading the website</h1>
-    <p>We are resolving existing issues and rolling out improvements so everything runs reliably.</p>
-    <div class="date-note">Expected live date: <strong>25th December 2026</strong></div>
-    <div class="grid" aria-label="Countdown to 25 December 2026">
-      <div class="box"><div class="num" id="days">00</div><div class="label">Days</div></div>
-      <div class="box"><div class="num" id="hours">00</div><div class="label">Hours</div></div>
-      <div class="box"><div class="num" id="minutes">00</div><div class="label">Minutes</div></div>
-      <div class="box"><div class="num" id="seconds">00</div><div class="label">Seconds</div></div>
+    <span class="badge">Platform Upgrade</span>
+    <h1>AMLDecode is getting a major upgrade</h1>
+    <p>
+      We are rolling out platform improvements and will be back online on
+      <strong>December 25, 2026</strong>.
+    </p>
+    <p>
+      We sincerely apologize for the inconvenience and appreciate your patience while we get everything ready.
+    </p>
+
+    <div class="countdown" aria-label="Countdown to December 25, 2026 IST">
+      <div class="unit"><div class="num" id="days">--</div><div class="label">Days</div></div>
+      <div class="unit"><div class="num" id="hours">--</div><div class="label">Hours</div></div>
+      <div class="unit"><div class="num" id="minutes">--</div><div class="label">Minutes</div></div>
+      <div class="unit"><div class="num" id="seconds">--</div><div class="label">Seconds</div></div>
+    </div>
+
+    <div class="footer">
+      Target relaunch: December 25, 2026 (IST)
     </div>
   </main>
 
   <script>
-    // Target: 25 December 2026, 00:00:00 IST (+05:30)
-    const targetMs = new Date("2026-12-25T00:00:00+05:30").getTime();
+    // Dec 25, 2026 00:00:00 IST (+05:30)
+    const targetMs = Date.parse("2026-12-25T00:00:00+05:30");
     const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
 
-    function updateCountdown() {
+    function tick() {
       const diff = Math.max(0, targetMs - Date.now());
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
 
-      document.getElementById("days").textContent = pad(days);
+      document.getElementById("days").textContent = String(days);
       document.getElementById("hours").textContent = pad(hours);
       document.getElementById("minutes").textContent = pad(minutes);
       document.getElementById("seconds").textContent = pad(seconds);
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    tick();
+    setInterval(tick, 1000);
   </script>
 </body>
 </html>
