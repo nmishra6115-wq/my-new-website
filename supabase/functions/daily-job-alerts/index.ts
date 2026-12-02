@@ -1,4 +1,4 @@
-﻿// @ts-nocheck
+// @ts-nocheck
 import { serve } from "std/http/server.ts"
 import { createClient } from "supabase-js"
 
@@ -46,6 +46,55 @@ serve(async (req: Request) => {
   }
 
   // --- 2. DAILY ALERT LOGIC (partner_files + state-wise compliance_jobs) ---
+  const isPaused =
+    String(Deno.env.get('PAUSE_DAILY_EMAIL') ?? '').trim().toLowerCase() === 'true' ||
+    String(Deno.env.get('MAINTENANCE_MODE') ?? '').trim().toLowerCase() === 'true';
+
+  if (payload?.broadcastMaintenance === true && !isPaused) {
+    const { data: allSubs } = await supabase.from('subscribers').select('email');
+    const emails = (allSubs || [])
+      .map((s: any) => s?.email)
+      .filter((e: any) => typeof e === 'string' && e.trim().length > 0);
+
+    if (emails.length > 0) {
+      await fetch(resendUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': authHeader },
+        body: JSON.stringify({
+          from: 'AML_DECODE <alerts@amldecode.in>',
+          to: ['alerts@amldecode.in'],
+          bcc: emails,
+          subject: 'Important Update: AMLDecode Website Upgrade & Temporary Pause (Back Live December 25, 2026)',
+          html: `
+            <div style="background-color: #030712; color: #f8fafc; font-family: sans-serif; padding: 40px; border-radius: 8px; max-width: 600px; margin: auto;">
+              <h1 style="color: #10b981; margin-top: 0;">AMLDecode Website Upgrade</h1>
+              <p style="color: #e2e8f0; line-height: 1.6;">Hi Learner,</p>
+              <p style="color: #cbd5e1; line-height: 1.6;">We are currently upgrading <strong>AMLDecode (amldecode.in)</strong> to resolve existing technical issues and improve reliability across our learning modules and career tools.</p>
+              <p style="color: #cbd5e1; line-height: 1.6;"><strong>Expected Live Date:</strong> 25th December 2026. Daily alert emails will also be paused until the upgraded site is back online.</p>
+              <p style="color: #cbd5e1; line-height: 1.6;">We sincerely apologize for the inconvenience and thank you for your patience.</p>
+              <hr style="border: 0; border-top: 1px solid #1e293b; margin: 24px 0;">
+              <p style="font-size: 12px; color: #64748b;">© 2026 AML_DECODE | You are receiving this because you subscribed at amldecode.in.</p>
+            </div>
+          `,
+        }),
+      });
+    }
+
+    return new Response(
+      JSON.stringify({ ok: true, broadcastSent: true, recipients: emails.length }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  }
+  if (isPaused) {
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        paused: true,
+        reason: 'Daily subscriber email paused during website upgrade until 2026-12-25',
+      }),
+      { status: 200, headers: { "Content-Type": "application/json" } }
+    );
+  }
   const { data: subscribers } = await supabase.from('subscribers').select('*');
   const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const todayIso = new Date().toISOString().slice(0, 10);
